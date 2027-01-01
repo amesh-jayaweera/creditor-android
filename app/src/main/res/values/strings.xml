@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- To translate the app, copy this file to values-si (Sinhala) or values-ta (Tamil) and translate the text. -->
+<resources>
+    <string name="app_name">Creditor</string>
+
+    <!-- General -->
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="clear">Clear</string>
+    <string name="skip">Skip</string>
+    <string name="finish">Finish</string>
+    <string name="off">Off</string>
+    <string name="turn_on">Turn on</string>
+    <string name="name">Name</string>
+    <string name="phone">Phone number</string>
+    <string name="address">Address</string>
+    <string name="address_optional">Address (optional)</string>
+    <string name="amount">Amount</string>
+    <string name="call">Call</string>
+    <string name="message">Message</string>
+    <string name="customers">Customers</string>
+    <string name="no_sms_app">No SMS app found on this phone</string>
+    <string name="no_phone_app">No phone app found on this device</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_loans">Loans</string>
+    <string name="tab_reminders">Reminders</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Status -->
+    <string name="status_on_track">On track</string>
+    <string name="status_due_today">Due today</string>
+    <string name="status_overdue">Overdue</string>
+    <string name="status_period_over">Period over</string>
+    <string name="status_completed">Completed</string>
+    <string name="period_daily">Daily</string>
+    <string name="period_weekly">Weekly</string>
+    <string name="period_monthly">Monthly</string>
+
+    <!-- Home -->
+    <string name="outstanding">Still to collect</string>
+    <plurals name="active_loans">
+        <item quantity="one">%d active loan</item>
+        <item quantity="other">%d active loans</item>
+    </plurals>
+    <string name="stat_overdue">Overdue</string>
+    <string name="stat_collected_month">Collected this month</string>
+    <string name="stat_lent">Total lent</string>
+    <string name="stat_interest">Interest earned</string>
+    <string name="home_empty_title">No loans yet</string>
+    <string name="home_empty_body">Add a loan and the app works out the installments and due dates for you.</string>
+    <string name="add_first_loan">Add your first loan</string>
+    <string name="all_clear_title">Nothing due today</string>
+    <string name="all_clear_body">Every loan is up to date.</string>
+    <string name="reminders_card_body">Review and send</string>
+    <string name="card_due">%1$s due %2$s</string>
+    <string name="paid_in_full">%1$s paid in full</string>
+
+    <!-- Loan list -->
+    <string name="filter_active">Active</string>
+    <string name="search_hint">Search name or phone</string>
+    <string name="no_matches_title">No loans here</string>
+    <string name="no_matches_body">Try another filter or search.</string>
+    <string name="pick_loan_title">Pick a loan</string>
+    <string name="pick_loan_body">Its details and payments show here.</string>
+
+    <!-- Loan details -->
+    <string name="loan">Loan</string>
+    <string name="loan_missing">Loan not found</string>
+    <string name="loan_missing_body">It may have been deleted.</string>
+    <string name="balance">Balance</string>
+    <string name="paid_of">%1$s paid of %2$s</string>
+    <string name="late_summary">%1$s overdue since %2$s</string>
+    <string name="next_summary">Next: %1$s on %2$s</string>
+    <string name="amount_lent">Amount lent</string>
+    <string name="interest">Interest</string>
+    <string name="total_to_pay">Total to pay</string>
+    <string name="given_on">Given on</string>
+    <string name="installments">Installments</string>
+    <string name="installments_value">%1$d of %2$d paid, %3$s</string>
+    <string name="payments">Payments</string>
+    <string name="no_payments">No payments yet.</string>
+    <string name="schedule">Schedule</string>
+    <string name="paid">Paid</string>
+    <string name="remaining">%1$s left</string>
+    <string name="show_all">Show all %1$d installments</string>
+    <string name="show_less">Show less</string>
+    <string name="edit_customer">Edit customer</string>
+    <string name="delete_loan">Delete loan</string>
+    <string name="delete_loan_title">Delete this loan?</string>
+    <string name="delete_loan_body">This removes the loan for %1$s and all its payments. It can\'t be undone.</string>
+    <string name="loan_deleted">Loan deleted</string>
+    <string name="sms_reminders">SMS reminders</string>
+    <string name="sms_reminders_body">Turn off if this customer doesn\'t want messages.</string>
+
+    <!-- Payments -->
+    <string name="record_payment">Record payment</string>
+    <string name="save_payment">Save payment</string>
+    <string name="paid_on">Paid on %1$s</string>
+    <string name="balance_after">Balance after this</string>
+    <string name="payment_saved">Payment saved</string>
+    <string name="payment_removed">Payment removed</string>
+    <string name="send_sms">Send SMS</string>
+    <string name="undo_payment">Remove payment</string>
+    <string name="undo_payment_title">Remove this payment?</string>
+    <string name="undo_payment_body">%1$s paid on %2$s will be taken off, and the balance and due dates will be worked out again.</string>
+    <string name="error_amount">Enter a valid amount</string>
+    <string name="error_more_than_balance">That is more than the balance of %1$s</string>
+
+    <!-- Add loan -->
+    <string name="add_loan">Add loan</string>
+    <string name="step_customer">Who is it for?</string>
+    <string name="step_loan">Loan details</string>
+    <string name="step_review">Check and save</string>
+    <string name="use_existing">%1$s, %2$s</string>
+    <string name="interest_help">Flat rate on the whole loan</string>
+    <string name="how_often">Installments are paid</string>
+    <string name="number_of_installments">Number of installments</string>
+    <string name="given_on_date">Given on %1$s</string>
+    <string name="times_amount">%1$d × %2$s</string>
+    <string name="first_installment">First due</string>
+    <string name="last_installment">Last due</string>
+    <string name="save_loan">Save loan</string>
+    <string name="loan_saved">Loan saved</string>
+    <string name="error_name">Enter a name</string>
+    <string name="error_phone">Enter a valid phone number</string>
+    <string name="error_rate">Enter a rate from 0 to 1000</string>
+    <string name="error_installments">Enter a number from 1 to %1$d</string>
+
+    <!-- Reminders -->
+    <string name="channel_reminders">Daily reminder list</string>
+    <plurals name="reminders_to_send">
+        <item quantity="one">%d reminder to send</item>
+        <item quantity="other">%d reminders to send</item>
+    </plurals>
+    <string name="notification_tap">Tap to review and send</string>
+    <string name="notifications_off_title">Notifications are off</string>
+    <string name="notifications_off_body">Turn them on to be told each day when there are reminders to send.</string>
+    <string name="reminders_empty_title">No reminders to send</string>
+    <string name="reminders_empty_body">Customers show up here when a payment is coming up or late.</string>
+    <string name="open_sms">Open SMS</string>
+    <string name="done_today">Done today</string>
+    <string name="not_sent">Not sent</string>
+    <string name="message_upcoming">Upcoming</string>
+    <string name="message_due_today">Due today</string>
+    <string name="message_overdue">Overdue</string>
+    <string name="message_payment">Payment received</string>
+    <string name="message_new_loan">New loan</string>
+
+    <!-- Settings -->
+    <string name="your_business">Your business</string>
+    <string name="business_name">Business name</string>
+    <string name="business_name_help">Shown to customers in your messages</string>
+    <string name="currency">Currency</string>
+    <string name="currency_help">For example LKR, INR or Rs.</string>
+    <string name="currency_value">Currency: %1$s</string>
+    <string name="security">Security</string>
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_body">Open with your fingerprint, face or the phone\'s PIN</string>
+    <string name="lock_after">Lock after leaving the app</string>
+    <string name="immediately">Right away</string>
+    <string name="minutes_short">%1$d min</string>
+    <string name="phone_lock_needed">Set up a screen lock first</string>
+    <string name="phone_lock_needed_body">App lock uses your phone\'s own fingerprint, face or PIN, and this phone doesn\'t have one yet.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="message_templates">Message wording</string>
+    <string name="message_templates_body">Change what your customers receive</string>
+    <string name="days_ahead">Remind before the due date</string>
+    <string name="remind_due_today">Remind on the due date</string>
+    <string name="overdue_every">Repeat overdue reminders every</string>
+    <string name="notify_at">Tell me around</string>
+    <string name="days_short">%1$d d</string>
+
+    <!-- Message wording -->
+    <string name="message_text">Message</string>
+    <string name="tap_to_insert">Tap to insert</string>
+    <string name="preview">Preview</string>
+    <string name="sms_size">%1$d characters, %2$d SMS</string>
+    <string name="sms_size_unicode">%1$d characters, %2$d SMS. Sinhala, Tamil and emoji fit fewer characters in each SMS.</string>
+    <string name="unknown_placeholder">Not recognised: %1$s</string>
+    <string name="use_default">Use default</string>
+
+    <!-- App lock -->
+    <string name="unlock_title">Unlock Creditor</string>
+    <string name="locked_title">Creditor is locked</string>
+    <string name="locked_body">Use your fingerprint, face or phone PIN to continue.</string>
+    <string name="locked_no_phone_lock">Your phone\'s screen lock was removed. Set it up again to open the app.</string>
+    <string name="unlock">Unlock</string>
+    <string name="set_up_phone_lock">Set up screen lock</string>
+
+    <!-- Backup -->
+    <string name="backup">Backup</string>
+    <string name="google_drive">Google Drive</string>
+    <string name="drive_offer">Link Google Drive to back up every day. If you lose or change your phone, you can get everything back.</string>
+    <string name="drive_explain">Backs up once a day and keeps the last 14 days. The copies sit in a private folder that only this app can open.</string>
+    <string name="link_drive">Link Google Drive</string>
+    <string name="link_again">Link again</string>
+    <string name="unlink">Unlink</string>
+    <string name="unlink_title">Stop backing up to Google Drive?</string>
+    <string name="unlink_body">Your existing backups stay in Google Drive.</string>
+    <string name="drive_not_linked">Not linked</string>
+    <string name="drive_linked">Google Drive is linked</string>
+    <string name="drive_link_failed">Couldn\'t link Google Drive. Check your connection and try again.</string>
+    <string name="drive_list_failed">Couldn\'t load your backups. Check your connection and try again.</string>
+    <string name="drive_sign_in_again">Google Drive needs your approval again. Link it once more.</string>
+    <string name="no_backup_yet">No backups yet</string>
+    <string name="last_backup">Last backup: %1$s</string>
+    <string name="last_backup_failed">The last backup didn\'t work</string>
+    <string name="back_up_now">Back up now</string>
+    <string name="backup_done">Backed up</string>
+    <string name="backup_nothing">There are no loans to back up yet</string>
+    <string name="backup_failed">Backup didn\'t work. Check your connection and try again.</string>
+    <string name="backup_warning_title">Backups have stopped</string>
+    <string name="backup_warning_body">Tap to fix</string>
+    <string name="drive_backups">Backups in Google Drive</string>
+    <string name="found_backups">We found your backups</string>
+    <string name="backup_password">Backup password</string>
+    <string name="protect_backups">Protect backups with a password</string>
+    <string name="protect_backups_body">Applies to new backups and exported files</string>
+    <string name="set_backup_password">Set a backup password</string>
+    <string name="password_warning">Write it down. If you forget it, nobody can open those backups, including us.</string>
+    <string name="password">Password</string>
+    <string name="password_again">Password again</string>
+    <string name="password_short">Use at least 8 characters</string>
+    <string name="password_different">The passwords don\'t match</string>
+    <string name="password_saved">Backup password set</string>
+    <string name="password_removed">Backup password removed</string>
+    <string name="password_failed">Couldn\'t change the password. Try again.</string>
+    <string name="file">File</string>
+    <string name="file_body_open">Save a copy anywhere you like. It contains customer details and isn\'t protected, so keep it safe.</string>
+    <string name="file_body_locked">Save a copy anywhere you like. It is protected with your backup password.</string>
+    <string name="export_file">Export</string>
+    <string name="export_done">Exported</string>
+    <string name="export_failed">Couldn\'t export the file. Try another folder.</string>
+    <string name="restore">Restore</string>
+    <string name="restore_file">Restore from file</string>
+    <string name="restore_title">Restore this backup?</string>
+    <string name="restore_body">This replaces everything in the app now. You can undo it afterwards.</string>
+    <string name="backed_up_on">Backed up</string>
+    <string name="restore_done">Backup restored</string>
+    <string name="restore_failed">Couldn\'t restore. Nothing was changed.</string>
+    <string name="restore_not_backup">That isn\'t a Creditor backup</string>
+    <string name="restore_newer">That backup is from a newer version. Update the app first.</string>
+    <string name="restore_damaged">That backup is damaged. Nothing was changed.</string>
+    <string name="enter_backup_password">Enter the backup password</string>
+    <string name="wrong_password">Wrong password, or the file is damaged</string>
+    <string name="undo_restore">Undo last restore</string>
+    <string name="undo_restore_body">The data from before your last restore is still on this phone.</string>
+    <string name="undo_restore_confirm">This brings back what was in the app before the restore. Anything added since then will be lost.</string>
+    <string name="restore_undone">Your earlier data is back</string>
+
+    <!-- Onboarding -->
+    <string name="get_started">Get started</string>
+    <string name="welcome_title">Keep track of money you lend</string>
+    <string name="welcome_body">A simple loan book for your business. It keeps records only. It doesn\'t offer or arrange loans.</string>
+    <string name="welcome_point_1">Due dates and balances worked out for you</string>
+    <string name="welcome_point_2">Reminder messages ready to send</string>
+    <string name="welcome_point_3">Private: your data stays on this phone unless you back it up</string>
+    <string name="business_body">Your customers see this name in the messages you send.</string>
+    <string name="lock_title">Keep it private</string>
+    <string name="lock_body">Lock the app with the fingerprint, face or PIN already on your phone. You can change this later.</string>
+    <string name="onboarding_message_title">Your reminder message</string>
+    <string name="onboarding_message_body">This is what customers get before a payment is due. You always see it before it is sent.</string>
+    <string name="onboarding_backup_title">Never lose your records</string>
+</resources>

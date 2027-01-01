@@ -1,0 +1,79 @@
+<resources>
+
+    // App Name
+    <string name="app_name">Creditor</string>
+
+    // Add New Loan
+    <string name="debtor_name">Name</string>
+    <string name="debtor_nic">NIC</string>
+    <string name="debtor_contactNumber">Telephone Number</string>
+    <string name="debtor_address">Address</string>
+    <string name="loan_amount">Loan Amount (LKR)</string>
+    <string name="interest">Interest Rate (%)</string>
+    <string name="installment_period">Installment Period</string>
+    <string name="no_of_installments">No of Installments</string>
+    <string name="loan_given_date">Loan Given Date</string>
+    <string name="allow_send_notification_messages">Allow Send Notification Messages</string>
+    <string name="save">Save</string>
+    <string name="optional">(Optional)</string>
+    <string name="weekly">Weekly</string>
+    <string name="monthly">Monthly</string>
+    <string name="yearly">Yearly</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    // loan card view
+    <string name="card_view_amount">Amount</string>
+    <string name="card_view_due_amount">Due Amount</string>
+    <string name="card_view_interest_rate">Interest Rate</string>
+    <string name="card_view_next_installment_date">Next Inst. Date : </string>
+    <string name="card_view_next_installment">Next Installment</string>
+    <string name="card_view_view">View</string>
+    <string name="card_view_paid">Paid</string>
+    <string name="card_view_nic">NIC : </string>
+
+    <string name="on_going">On Going</string>
+    <string name="saving">Saving</string>
+    <string name="delete">Delete</string>
+    <string name="period">Inst. Period</string>
+    <string name="rate">Int. Rate (%)</string>
+    <string name="saving_msg">Saving new loan,please wait!</string>
+    <string name="deleting">Deleting</string>
+    <string name="deleting_msg">Deleting a loan,please wait!</string>
+    <string name="loan_details">Loan Details</string>
+    <string name="update">Update</string>
+
+    <string name="noi">Total No. of Installments : </string>
+    <string name="noi_did">NOI Did</string>
+    <string name="paid">Paid</string>
+    <string name="due">Due</string>
+    <string name="due_amount">Due Amount</string>
+    <string name="installment_per_month">Installment per month : </string>
+    <string name="installment_per_week">Installment per week : </string>
+    <string name="installment_per_daily">Installment per daily : </string>
+    <string name="total_amount_with_interest">Total Amount with Interest : </string>
+    <string name="l_amount">Loan Amount</string>
+    <string name="total">Total</string>
+    <string name="n_installment">Next Installment : </string>
+    <string name="paid_amount">Paid Amount</string>
+    <string name="next_installment_date_v2">Next Installment Date</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="next_installment_LKR">Next Installment (LKR)</string>
+    <string name="paid_amount_LKR">Paid Amount (LKR)</string>
+    <string name="remain">Remain : </string>
+
+    <string name="send_msg">Send Notification Messages</string>
+    <string name="wait">Please wait!</string>
+
+    <string name="updating">Updating Loans</string>
+    <string name="daily">Daily</string>
+
+    <string name="summary">Summary</string>
+    <string name="no_of_completed_loans">No. of Completed Loans : </string>
+    <string name="no_of_on_going_loans">No. of On Going Loans : </string>
+    <string name="total_loan_given_amount">Total Loan Given Amount : </string>
+    <string name="total_income">Total Income : </string>
+    <string name="total_profit">Total Profit : </string>
+
+</resources>

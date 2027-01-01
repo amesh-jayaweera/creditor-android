@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/relative_layout_loan_details"
+    tools:context="com.example.creditor.ui.LoanDetailsActivity">
+
+    <include
+        android:id="@+id/my_toolbar_loan_details"
+        layout="@layout/toolbar_home" />
+
+
+    <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/completed_loan_card_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_horizontal"
+        android:layout_below="@+id/my_toolbar_loan_details">
+
+        <ImageView
+            android:id="@+id/btn_edit_loan_details"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end|top"
+            android:src="@mipmap/ic_edit"></ImageView>
+
+        <ImageView
+            android:id="@+id/img_get_call_loan_details"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:minWidth="40dp"
+            android:minHeight="40dp"
+            android:layout_marginLeft="20dp"
+            android:layout_gravity="start|top"
+            android:src="@drawable/ic_call_svg"
+            android:layout_marginTop="10dp">
+
+        </ImageView>
+
+
+
+<!--        <ScrollView-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        android:layout_below="@+id/my_toolbar_loan_details">-->
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/layout_border"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:id="@+id/linear_layout">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/loan_details"
+                    android:textSize="30sp"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:textColor="#153D7D"
+                    android:fontFamily="sans-serif-condensed-medium">
+                </TextView>
+
+
+
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="-20dp"
+                        android:layout_marginTop="-20dp"
+                        android:src="@mipmap/ic_person_name">
+
+                    </ImageView>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-10dp">
+                        <EditText
+                            android:id="@+id/txt_name_loan_details"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:backgroundTint="@color/colorWhite"
+                            android:fontFamily="sans-serif-condensed-light"
+                            android:text="@string/debtor_name"
+                            android:textColor="@color/colorPrimaryDark"
+                            android:textSize="18sp"
+                            android:layout_marginRight="20dp"
+                            android:textStyle="bold" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_telephoneNumber_completed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="-10dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="-20dp"
+                        android:layout_marginTop="-20dp"
+                        android:src="@mipmap/ic_tel">
+
+                    </ImageView>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-10dp">
+
+                        <EditText
+                            android:id="@+id/txt_tel_loan_details"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:backgroundTint="@color/colorWhite"
+                            android:fontFamily="sans-serif-condensed-light"
+                            android:text="@string/debtor_name"
+                            android:textColor="@color/colorPrimaryDark"
+                            android:textSize="18sp"
+                            android:layout_marginRight="20dp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_address_completed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="-10dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="-20dp"
+                        android:layout_marginTop="-25dp"
+                        android:src="@mipmap/ic_address">
+
+                    </ImageView>
+
+
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-10dp">
+
+                        <EditText
+                            android:id="@+id/txt_address__loan_details"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed-light"
+                            android:text="@string/debtor_name"
+                            android:backgroundTint="@color/colorWhite"
+                            android:textColor="@color/colorPrimaryDark"
+                            android:textSize="15sp"
+                            android:layout_marginRight="20dp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/linear_layout_loan_given_date_completed"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="-10dp"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="-20dp"
+                        android:layout_marginTop="-22dp"
+                        android:src="@mipmap/ic_date">
+
+                    </ImageView>
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-10dp">
+
+                        <EditText
+                            android:id="@+id/txt_loan_given_date_loan_details"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-condensed-light"
+                            android:text="@string/debtor_name"
+                            android:textColor="@color/colorPrimaryDark"
+                            android:textSize="18sp"
+                            android:enabled="false"
+                            android:backgroundTint="@color/colorWhite"
+                            android:layout_marginRight="20dp"
+                            android:textStyle="bold" />
+
+                    </RelativeLayout>
+
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginTop="-5dp"
+                    android:orientation="horizontal">
+
+                    <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TableRow
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="1"
+                                android:layout_marginRight="20dp"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/l_amount"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="2"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/rate"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp"
+                                android:layout_marginRight="20dp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="3"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/period"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+
+                        </TableRow>
+
+                        <TableRow
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:id="@+id/txt_loan_amount_loan_details"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="1"
+                                android:layout_marginRight="20dp"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/card_view_amount"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp" />
+
+
+                            <TextView
+                                android:id="@+id/txt_loan_interest_rate_loan_details"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="2"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text=""
+                                android:layout_marginRight="20dp"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:id="@+id/txt_loan_installment_period_loan_details"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="3"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text=""
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp" />
+
+                        </TableRow>
+
+                    </TableLayout>
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+                <HorizontalScrollView
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/noi"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/txt_no_of_installments_loan_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/remain"
+                        android:textStyle="bold"
+                        android:layout_marginLeft="40dp"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/txt_remain_no_of_installments_loan_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+                </HorizontalScrollView>
+                <LinearLayout
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/txt_installment_per_week_loan_details_txt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/installment_per_week"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/txt_installment_per_week_loan_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+
+
+
+
+
+
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp"
+                    android:orientation="horizontal">
+
+                    <TableLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TableRow
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="1"
+                                android:layout_marginRight="20dp"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/paid"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="2"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/due"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp"
+                                android:layout_marginRight="20dp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="3"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/total"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+
+                        </TableRow>
+
+                        <TableRow
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="5dp">
+
+                            <TextView
+                                android:id="@+id/txt_paid_loan_details"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="1"
+                                android:layout_marginRight="20dp"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text="@string/card_view_amount"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp" />
+
+
+                            <TextView
+                                android:id="@+id/txt_due_loan_details"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="2"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text=""
+                                android:layout_marginRight="20dp"
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp" />
+
+                            <TextView
+                                android:id="@+id/txt_total_loan_details"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_column="3"
+                                android:fontFamily="sans-serif-condensed-light"
+                                android:text=""
+                                android:textColor="@color/colorPrimaryDark"
+                                android:textSize="18sp" />
+
+                        </TableRow>
+
+                    </TableLayout>
+
+                </LinearLayout>
+                </HorizontalScrollView>
+
+                <LinearLayout
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/card_view_next_installment_date"
+                        android:textStyle="bold"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/txt_next_installment_date_loan_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" date"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+
+
+
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
+                    android:orientation="horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/n_installment"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                    <TextView
+                        android:id="@+id/txt_next_installment_loan_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=" date"
+                        android:textColor="@color/colorPrimaryDark"
+                        android:fontFamily="sans-serif-condensed-medium"
+                        android:textSize="18sp">
+
+                    </TextView>
+
+                </LinearLayout>
+
+                <LinearLayout
+
+                    android:orientation="vertical"
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center_horizontal">
+
+                    <TextView
+                        android:id="@+id/txt_message_loan_details"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text=""
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="2dp"
+                        android:fontFamily="sans-serif-condensed-light"
+                        android:textColor="@color/red"/>
+
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:layout_below="@+id/linear_layout"
+                    android:layout_alignParentBottom="true"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="bottom|center"
+                        android:layout_alignParentBottom="true"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btn_update_loan_details"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_btn_update"
+                            android:minWidth="100dp"
+                            android:minHeight="40dp"
+                            android:text="@string/update"
+                            android:textAllCaps="false"
+                            android:enabled="false"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="18dp"
+                            android:textStyle="bold"
+                            android:layout_marginRight="10dp"/>
+
+
+
+                        <Button
+                            android:id="@+id/btn_delete_loan_details"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_bn_delete"
+                            android:minWidth="100dp"
+                            android:minHeight="40dp"
+                            android:text="@string/delete"
+                            android:textAllCaps="false"
+                            android:layout_marginLeft="10dp"
+                            android:textColor="@color/colorWhite"
+                            android:textSize="18dp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
+<!--      </ScrollView>-->
+    </androidx.cardview.widget.CardView>
+</RelativeLayout>

@@ -49,9 +49,9 @@ class BackupTest {
     private fun at(date: LocalDate, hour: Int = 3) = LocalDateTime.of(date, java.time.LocalTime.of(hour, 0)).atZone(zone).toInstant().toEpochMilli()
     private fun file(id: String, date: LocalDate, hour: Int = 3) = RemoteBackup(id, id, at(date, hour), 1)
 
-    @Test fun keepsFourteenDays() {
+    @Test fun keepsThreeDays() {
         val files = (0L..20L).map { file("d$it", day.minusDays(it)) }
-        assertEquals((14L..20L).map { "d$it" }, BackupRetention.toDelete(files, at(day, 9), zone).map { it.id })
+        assertEquals((3L..20L).map { "d$it" }, BackupRetention.toDelete(files, at(day, 9), zone).map { it.id })
     }
 
     @Test fun neverDeletesTheNewestAndKeepsOnePerDay() {

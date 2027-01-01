@@ -173,10 +173,10 @@ object BackupCodec {
 data class RemoteBackup(val id: String, val name: String, val createdAt: Long, val sizeBytes: Long)
 
 object BackupRetention {
-    const val KEEP_DAYS = 14L
+    const val KEEP_DAYS = 3L
 
     /**
-     * Keeps the newest backup of each of the last 14 days. The newest backup of all is always kept,
+     * Keeps the newest backup of each of the last [KEEP_DAYS] days. The newest backup of all is always kept,
      * however old it is, so a phone that was off for weeks never deletes its only copy.
      */
     fun toDelete(backups: List<RemoteBackup>, now: Long, zone: ZoneId): List<RemoteBackup> {

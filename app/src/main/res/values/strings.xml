@@ -197,7 +197,7 @@
     <string name="backup">Backup</string>
     <string name="google_drive">Google Drive</string>
     <string name="drive_offer">Link Google Drive to back up every day. If you lose or change your phone, you can get everything back.</string>
-    <string name="drive_explain">Backs up once a day and keeps the last 14 days. The copies sit in a private folder that only this app can open.</string>
+    <string name="drive_explain">Backs up once a day and keeps the last 3 days. The copies sit in a private folder that only this app can open.</string>
     <string name="link_drive">Link Google Drive</string>
     <string name="link_again">Link again</string>
     <string name="unlink">Unlink</string>

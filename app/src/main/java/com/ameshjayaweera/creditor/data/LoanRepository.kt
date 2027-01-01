@@ -7,6 +7,7 @@ import com.ameshjayaweera.creditor.domain.LoanOverview
 import com.ameshjayaweera.creditor.domain.Payment
 import com.ameshjayaweera.creditor.domain.PendingReminder
 import com.ameshjayaweera.creditor.domain.ReminderLog
+import com.ameshjayaweera.creditor.domain.Settlement
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -36,6 +37,14 @@ class LoanRepository(private val dao: LoanDao) {
 
     suspend fun addPayment(loanId: Long, cents: Long, on: LocalDate): Long =
         dao.insertPayment(Payment(0, loanId, cents, on, System.currentTimeMillis()).toRow())
+
+    /** [cents] can be zero, when earlier payments already cover the agreed amount. */
+    suspend fun settle(loanId: Long, settlement: Settlement, cents: Long) = dao.settle(
+        loanId, settlement.on.toEpochDay(), settlement.interestCents,
+        if (cents > 0) Payment(0, loanId, cents, settlement.on, System.currentTimeMillis()).toRow() else null,
+    )
+
+    suspend fun reopen(loanId: Long) = dao.setSettlement(loanId, null, null)
 
     suspend fun deletePayment(id: Long) = dao.deletePayment(id)
 

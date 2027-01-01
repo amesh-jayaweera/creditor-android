@@ -32,6 +32,8 @@ import com.ameshjayaweera.creditor.domain.PhoneNumbers
 import com.ameshjayaweera.creditor.domain.ReminderPlanner
 import com.ameshjayaweera.creditor.domain.ReminderRules
 import com.ameshjayaweera.creditor.domain.RemoteBackup
+import com.ameshjayaweera.creditor.domain.Settlement
+import com.ameshjayaweera.creditor.domain.SettlementQuote
 import com.ameshjayaweera.creditor.work.Schedule
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -141,6 +143,20 @@ class MainViewModel(private val app: CreditorApp) : AndroidViewModel(app) {
         val payment = Payment(id, overview.loan.id, cents, on, 0)
         val after = LoanCalculator.overview(overview.customer, overview.loan, overview.payments + payment, _today.value)
         _events.send(UiEvent.Message(R.string.payment_saved, receipt(after, MessageType.PAYMENT_RECEIVED, cents)))
+    }
+
+    fun settle(overview: LoanOverview, quote: SettlementQuote, on: LocalDate) = run {
+        val settlement = Settlement(on, quote.interestCents)
+        c.loans.settle(overview.loan.id, settlement, quote.dueNowCents)
+        val payments = if (quote.dueNowCents > 0) overview.payments + Payment(0, overview.loan.id, quote.dueNowCents, on, 0) else overview.payments
+        val after = LoanCalculator.overview(overview.customer, overview.loan.copy(settlement = settlement), payments, _today.value)
+        val sms = if (quote.dueNowCents > 0) receipt(after, MessageType.PAYMENT_RECEIVED, quote.dueNowCents) else null
+        _events.send(UiEvent.Message(R.string.loan_settled, sms))
+    }
+
+    fun reopen(loanId: Long) = run {
+        c.loans.reopen(loanId)
+        _events.send(UiEvent.Message(R.string.loan_reopened))
     }
 
     fun deletePayment(id: Long) = run {

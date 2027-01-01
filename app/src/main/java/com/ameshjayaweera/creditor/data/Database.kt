@@ -12,12 +12,16 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Transaction
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.ameshjayaweera.creditor.domain.Customer
 import com.ameshjayaweera.creditor.domain.InstallmentPeriod
 import com.ameshjayaweera.creditor.domain.Loan
 import com.ameshjayaweera.creditor.domain.MessageType
 import com.ameshjayaweera.creditor.domain.Payment
+import com.ameshjayaweera.creditor.domain.RateBasis
 import com.ameshjayaweera.creditor.domain.ReminderLog
+import com.ameshjayaweera.creditor.domain.Settlement
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
@@ -45,10 +49,14 @@ data class LoanRow(
     val period: String,
     val givenEpochDay: Long,
     val remindersEnabled: Boolean,
+    val rateBasis: String,
+    val settledEpochDay: Long?,
+    val settledInterestCents: Long?,
 ) {
     fun toDomain() = Loan(
         id, customerId, principalCents, rateBps, installments,
-        InstallmentPeriod.valueOf(period), LocalDate.ofEpochDay(givenEpochDay), remindersEnabled,
+        InstallmentPeriod.valueOf(period), LocalDate.ofEpochDay(givenEpochDay), remindersEnabled, RateBasis.valueOf(rateBasis),
+        if (settledEpochDay != null && settledInterestCents != null) Settlement(LocalDate.ofEpochDay(settledEpochDay), settledInterestCents) else null,
     )
 }
 
@@ -86,7 +94,10 @@ data class ReminderLogRow(
 }
 
 fun Customer.toRow() = CustomerRow(id, name, phone, address)
-fun Loan.toRow() = LoanRow(id, customerId, principalCents, rateBps, installments, period.name, givenDate.toEpochDay(), remindersEnabled)
+fun Loan.toRow() = LoanRow(
+    id, customerId, principalCents, rateBps, installments, period.name, givenDate.toEpochDay(), remindersEnabled,
+    rateBasis.name, settlement?.on?.toEpochDay(), settlement?.interestCents,
+)
 fun Payment.toRow() = PaymentRow(id, loanId, amountCents, paidOn.toEpochDay(), createdAt)
 fun ReminderLog.toRow() = ReminderLogRow(id, loanId, type.name, dueDate.toEpochDay(), sentOn.toEpochDay(), createdAt)
 
@@ -112,7 +123,13 @@ interface LoanDao {
     @Query("UPDATE loans SET remindersEnabled = :enabled WHERE id = :loanId")
     suspend fun setReminders(loanId: Long, enabled: Boolean)
 
-    @Query("DELETE FROM payments WHERE id = :id") suspend fun deletePayment(id: Long)
+    @Query("UPDATE loans SET settledEpochDay = :epochDay, settledInterestCents = :interestCents WHERE id = :loanId")
+    suspend fun setSettlement(loanId: Long, epochDay: Long?, interestCents: Long?)
+
+    @Query("UPDATE loans SET settledEpochDay = NULL, settledInterestCents = NULL WHERE id = (SELECT loanId FROM payments WHERE id = :paymentId)")
+    suspend fun reopenLoanOfPayment(paymentId: Long)
+
+    @Query("DELETE FROM payments WHERE id = :id") suspend fun deletePaymentRow(id: Long)
     @Query("DELETE FROM reminder_logs WHERE id = :id") suspend fun deleteLog(id: Long)
     @Query("DELETE FROM loans WHERE id = :id") suspend fun deleteLoanRow(id: Long)
     @Query("DELETE FROM customers WHERE id NOT IN (SELECT customerId FROM loans)") suspend fun deleteUnusedCustomers()
@@ -131,6 +148,20 @@ interface LoanDao {
             customer.id
         }
         return insertLoan(loan.copy(customerId = customerId))
+    }
+
+    /** The last payment and the agreed interest are saved together, or neither. */
+    @Transaction
+    suspend fun settle(loanId: Long, epochDay: Long, interestCents: Long, payment: PaymentRow?) {
+        if (payment != null) insertPayment(payment)
+        setSettlement(loanId, epochDay, interestCents)
+    }
+
+    /** A settlement only holds while it is fully paid, so removing any payment brings back the original terms. */
+    @Transaction
+    suspend fun deletePayment(id: Long) {
+        reopenLoanOfPayment(id)
+        deletePaymentRow(id)
     }
 
     @Transaction
@@ -153,7 +184,7 @@ interface LoanDao {
  */
 @Database(
     entities = [CustomerRow::class, LoanRow::class, PaymentRow::class, ReminderLogRow::class],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class CreditorDatabase : RoomDatabase() {
@@ -161,6 +192,15 @@ abstract class CreditorDatabase : RoomDatabase() {
 
     companion object {
         fun open(context: Context): CreditorDatabase =
-            Room.databaseBuilder(context, CreditorDatabase::class.java, "creditor.db").build()
+            Room.databaseBuilder(context, CreditorDatabase::class.java, "creditor.db").addMigrations(ADD_RATE_BASIS_AND_SETTLEMENT).build()
+
+        /** Loans made before this version charged one rate on the whole loan, so their totals stay exactly the same. */
+        private val ADD_RATE_BASIS_AND_SETTLEMENT = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE loans ADD COLUMN rateBasis TEXT NOT NULL DEFAULT 'WHOLE_LOAN'")
+                db.execSQL("ALTER TABLE loans ADD COLUMN settledEpochDay INTEGER")
+                db.execSQL("ALTER TABLE loans ADD COLUMN settledInterestCents INTEGER")
+            }
+        }
     }
 }

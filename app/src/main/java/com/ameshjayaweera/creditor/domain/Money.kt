@@ -1,7 +1,6 @@
 package com.ameshjayaweera.creditor.domain
 
 import java.math.BigDecimal
-import java.math.RoundingMode
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -37,11 +36,4 @@ object Money {
 
     fun formatRate(bps: Int): String =
         BigDecimal.valueOf(bps.toLong(), 2).stripTrailingZeros().toPlainString() + "%"
-
-    /** Flat interest on the whole loan, rounded half up to the nearest cent. */
-    fun totalWithInterest(principalCents: Long, rateBps: Int): Long =
-        BigDecimal.valueOf(principalCents)
-            .multiply(BigDecimal.valueOf(10_000L + rateBps))
-            .divide(BigDecimal.valueOf(10_000L), 0, RoundingMode.HALF_UP)
-            .longValueExact()
 }

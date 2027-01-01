@@ -36,7 +36,8 @@ class BackupKey(val salt: ByteArray, val key: ByteArray)
 
 object BackupCodec {
     private const val APP = "creditor-backup"
-    private const val VERSION = 1
+    /** 2 added the rate basis and early settlement. Version 1 files still restore. */
+    private const val VERSION = 2
     private const val ITERATIONS = 210_000
     private const val MAX_ITERATIONS = 2_000_000
 
@@ -102,7 +103,8 @@ object BackupCodec {
         val ok = customers.size == data.customers.size && loans.size == data.loans.size &&
             data.loans.all {
                 it.customerId in customers && it.installments in 1..LoanCalculator.MAX_INSTALLMENTS &&
-                    it.principalCents in 1..Money.MAX_CENTS && it.rateBps in 0..100_000
+                    it.principalCents in 1..Money.MAX_CENTS && it.rateBps in 0..100_000 &&
+                    (it.settlement == null || it.settlement.interestCents >= 0)
             } &&
             data.payments.all { it.loanId in loans && it.amountCents > 0 } &&
             data.reminderLogs.all { it.loanId in loans }
@@ -123,6 +125,8 @@ object BackupCodec {
             put("id", it.id).put("customerId", it.customerId).put("principalCents", it.principalCents)
                 .put("rateBps", it.rateBps).put("installments", it.installments).put("period", it.period.name)
                 .put("givenDate", it.givenDate.toString()).put("remindersEnabled", it.remindersEnabled)
+                .put("rateBasis", it.rateBasis.name)
+            it.settlement?.let { s -> put("settledOn", s.on.toString()).put("settledInterestCents", s.interestCents) }
         })
         .put("payments", d.payments.toJsonArray {
             put("id", it.id).put("loanId", it.loanId).put("amountCents", it.amountCents)
@@ -147,7 +151,9 @@ object BackupCodec {
         loans = o.getJSONArray("loans").mapObjects {
             Loan(it.getLong("id"), it.getLong("customerId"), it.getLong("principalCents"), it.getInt("rateBps"),
                 it.getInt("installments"), InstallmentPeriod.valueOf(it.getString("period")),
-                LocalDate.parse(it.getString("givenDate")), it.getBoolean("remindersEnabled"))
+                LocalDate.parse(it.getString("givenDate")), it.getBoolean("remindersEnabled"),
+                if (it.has("rateBasis")) RateBasis.valueOf(it.getString("rateBasis")) else RateBasis.WHOLE_LOAN,
+                if (it.has("settledOn")) Settlement(LocalDate.parse(it.getString("settledOn")), it.getLong("settledInterestCents")) else null)
         },
         payments = o.getJSONArray("payments").mapObjects {
             Payment(it.getLong("id"), it.getLong("loanId"), it.getLong("amountCents"),

@@ -29,7 +29,7 @@ class LoanCalculatorTest {
         for (count in listOf(1, 3, 7, 12, 365, 2000)) {
             val loan = weekly.copy(principalCents = 9_999_99, rateBps = 1733, installments = count)
             val schedule = LoanCalculator.schedule(loan, 0)
-            assertEquals(Money.totalWithInterest(loan.principalCents, loan.rateBps), schedule.sumOf { it.amountCents })
+            assertEquals(loan.principalCents + Interest.full(loan), schedule.sumOf { it.amountCents })
             assertTrue(schedule.maxOf { it.amountCents } - schedule.minOf { it.amountCents } <= 1)
         }
     }

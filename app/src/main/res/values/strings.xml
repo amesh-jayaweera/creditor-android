@@ -112,6 +112,30 @@
     <string name="error_amount">Enter a valid amount</string>
     <string name="error_more_than_balance">That is more than the balance of %1$s</string>
 
+    <!-- Early settlement -->
+    <string name="settle_now">Settle and close loan</string>
+    <string name="settle_question">How much interest will you collect?</string>
+    <string name="settle_full">Full interest</string>
+    <string name="settle_to_date">Interest up to the settlement date</string>
+    <string name="settle_percent">Part of the full interest</string>
+    <string name="percent_of_interest">Percent of the full interest</string>
+    <string name="error_percent">Enter a number from 0 to 100</string>
+    <string name="settle_date">Settled on %1$s</string>
+    <string name="already_paid">Already paid</string>
+    <string name="collect_now">Collect now</string>
+    <string name="discount">Discount given</string>
+    <string name="overpaid_note">This customer has already paid %1$s more than this. The app doesn\'t record refunds, so it stays counted as interest.</string>
+    <string name="close_loan">Close loan</string>
+    <string name="loan_settled">Loan settled</string>
+    <string name="loan_reopened">Loan reopened</string>
+    <string name="settled_on">Settled on %1$s</string>
+    <string name="discount_given">Interest discount: %1$s</string>
+    <string name="undo_settlement">Undo settlement</string>
+    <string name="undo_settlement_body">The loan goes back to its original interest and due dates. Payments stay, so remove the last one too if it wasn\'t received.</string>
+    <string name="undo_payment_settled_body">%1$s paid on %2$s will be taken off. This also undoes the settlement, so the loan goes back to its original interest and due dates.</string>
+    <string name="interest_amount">Interest amount</string>
+    <string name="interest_agreed">Interest agreed</string>
+
     <!-- Add loan -->
     <string name="add_loan">Add loan</string>
     <string name="step_customer">Who is it for?</string>
@@ -119,6 +143,21 @@
     <string name="step_review">Check and save</string>
     <string name="use_existing">%1$s, %2$s</string>
     <string name="interest_help">Flat rate on the whole loan</string>
+    <string name="interest_method">Interest is charged</string>
+    <string name="method_whole">Whole loan</string>
+    <string name="method_period">Per period</string>
+    <string name="basis_whole">Whole loan</string>
+    <string name="basis_year">Per year</string>
+    <string name="basis_month">Per month</string>
+    <string name="basis_week">Per week</string>
+    <string name="basis_day">Per day</string>
+    <string name="rate_whole">%1$s of the loan</string>
+    <string name="rate_year">%1$s per year</string>
+    <string name="rate_month">%1$s per month</string>
+    <string name="rate_week">%1$s per week</string>
+    <string name="rate_day">%1$s per day</string>
+    <string name="rate_working">%1$s × %2$s = %3$s of the loan</string>
+    <string name="interest_help_period">Charged on the amount lent for as long as the loan runs</string>
     <string name="how_often">Installments are paid</string>
     <string name="number_of_installments">Number of installments</string>
     <string name="given_on_date">Given on %1$s</string>

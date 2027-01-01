@@ -15,7 +15,7 @@ class BackupTest {
         1234567890123, "මගේ Shop \"&\"", "LKR", ReminderRules(1, false, 5),
         MessageTemplates.defaults + (MessageType.UPCOMING to "Hi {name}\nBye"),
         listOf(Customer(3, "Nimal", "0771234567", "Kandy")),
-        listOf(Loan(7, 3, 10_000_00, 1250, 12, InstallmentPeriod.MONTHLY, day, false)),
+        listOf(Loan(7, 3, 10_000_00, 1250, 12, InstallmentPeriod.MONTHLY, day, false, RateBasis.WEEK, Settlement(day.plusDays(3), 77_00))),
         listOf(Payment(9, 7, 500_50, day, 42)),
         listOf(ReminderLog(2, 7, MessageType.OVERDUE, day, day.plusDays(1), 43)),
     )
@@ -35,11 +35,21 @@ class BackupTest {
         assertEquals(BackupException.Reason.PASSWORD_NEEDED, reason { BackupCodec.decode(bytes, null) })
     }
 
+    @Test fun filesFromTheFirstVersionStillRestore() {
+        val loan = """{"id":7,"customerId":3,"principalCents":1000000,"rateBps":2000,"installments":12,"period":"WEEKLY","givenDate":"2027-01-01","remindersEnabled":true}"""
+        val old = """{"app":"creditor-backup","version":1,"createdAt":5,"data":{"businessName":"A","currency":"LKR","daysAhead":2,"dueToday":true,
+            "overdueEveryDays":3,"templates":{},"customers":[{"id":3,"name":"N","phone":"0771234567","address":""}],"loans":[$loan],"payments":[],"reminderLogs":[]}}"""
+        val restored = BackupCodec.decode(old.toByteArray(), null).loans.single()
+        assertEquals(RateBasis.WHOLE_LOAN, restored.rateBasis)
+        assertEquals(null, restored.settlement)
+        assertEquals(12_000_00L, LoanCalculator.total(restored))
+    }
+
     @Test fun badFilesAreRefused() {
         val good = String(BackupCodec.encode(data, null))
         assertEquals(BackupException.Reason.NOT_A_BACKUP, reason { BackupCodec.decode("hello".toByteArray(), null) })
         assertEquals(BackupException.Reason.NOT_A_BACKUP, reason { BackupCodec.decode("{}".toByteArray(), null) })
-        assertEquals(BackupException.Reason.NEWER_VERSION, reason { BackupCodec.decode(good.replace("\"version\":1", "\"version\":2").toByteArray(), null) })
+        assertEquals(BackupException.Reason.NEWER_VERSION, reason { BackupCodec.decode(good.replace("\"version\":2", "\"version\":3").toByteArray(), null) })
         assertEquals(BackupException.Reason.DAMAGED, reason { BackupCodec.decode(good.replace("MONTHLY", "YEARLY").toByteArray(), null) })
         val orphan = BackupCodec.encode(data.copy(customers = emptyList()), null)
         assertEquals(BackupException.Reason.DAMAGED, reason { BackupCodec.decode(orphan, null) })

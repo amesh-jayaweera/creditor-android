@@ -1,5 +1,6 @@
 package com.ameshjayaweera.creditor.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -25,6 +28,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -39,6 +43,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -48,11 +53,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ameshjayaweera.creditor.R
 import com.ameshjayaweera.creditor.domain.Customer
 import com.ameshjayaweera.creditor.domain.Installment
+import com.ameshjayaweera.creditor.domain.Interest
 import com.ameshjayaweera.creditor.domain.LoanCalculator
 import com.ameshjayaweera.creditor.domain.LoanOverview
 import com.ameshjayaweera.creditor.domain.LoanStatus
 import com.ameshjayaweera.creditor.domain.Money
 import com.ameshjayaweera.creditor.domain.PhoneNumbers
+import com.ameshjayaweera.creditor.domain.SettlementOption
+import com.ameshjayaweera.creditor.domain.SettlementQuote
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 
@@ -68,6 +76,8 @@ fun LoanDetailScreen(model: MainViewModel, loanId: Long, onBack: () -> Unit, sho
     val overview = loans?.firstOrNull { it.loan.id == loanId }
 
     var paying by rememberSaveable(loanId) { mutableStateOf(false) }
+    var settling by rememberSaveable(loanId) { mutableStateOf(false) }
+    var reopening by rememberSaveable(loanId) { mutableStateOf(false) }
     var editing by rememberSaveable(loanId) { mutableStateOf(false) }
     var deleting by rememberSaveable(loanId) { mutableStateOf(false) }
     var undoing by rememberSaveable(loanId) { mutableStateOf(0L) }
@@ -93,6 +103,7 @@ fun LoanDetailScreen(model: MainViewModel, loanId: Long, onBack: () -> Unit, sho
             )
         }
         val state = overview.state
+        val settlement = overview.loan.settlement
         LazyColumn(
             Modifier.widthIn(max = ContentWidth).fillMaxWidth(),
             contentPadding = PaddingValues(16.dp, padding.calculateTopPadding() + 8.dp, 16.dp, padding.calculateBottomPadding() + 24.dp),
@@ -124,6 +135,20 @@ fun LoanDetailScreen(model: MainViewModel, loanId: Long, onBack: () -> Unit, sho
                         }
                         Spacer(Modifier.height(16.dp))
                         Button(onClick = { paying = true }, Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.record_payment)) }
+                        Spacer(Modifier.height(8.dp))
+                        OutlinedButton(onClick = { settling = true }, Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.settle_now)) }
+                    }
+                    settlement?.let {
+                        Spacer(Modifier.height(12.dp))
+                        Text(stringResource(R.string.settled_on, it.on.pretty()), fontWeight = FontWeight.Medium)
+                        val discount = Interest.full(overview.loan) - it.interestCents
+                        if (discount > 0) {
+                            Text(
+                                stringResource(R.string.discount_given, Money.format(discount, currency)),
+                                style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        TextButton(onClick = { reopening = true }) { Text(stringResource(R.string.undo_settlement)) }
                     }
                 }
             }
@@ -150,12 +175,18 @@ fun LoanDetailScreen(model: MainViewModel, loanId: Long, onBack: () -> Unit, sho
             item("terms") {
                 Panel {
                     Fact(stringResource(R.string.amount_lent), Money.format(overview.loan.principalCents, currency))
-                    Fact(stringResource(R.string.interest), Money.formatRate(overview.loan.rateBps))
+                    Fact(stringResource(R.string.interest), rateText(overview.loan))
+                    Fact(
+                        stringResource(if (settlement == null) R.string.interest_amount else R.string.interest_agreed),
+                        Money.format(state.totalCents - overview.loan.principalCents, currency),
+                    )
                     Fact(stringResource(R.string.total_to_pay), Money.format(state.totalCents, currency), strong = true)
                     Fact(stringResource(R.string.given_on), overview.loan.givenDate.pretty())
                     Fact(
                         stringResource(R.string.installments),
-                        stringResource(R.string.installments_value, state.paidInstallments, overview.loan.installments, stringResource(overview.loan.period.label)),
+                        // After an early settlement the original installments no longer apply.
+                        if (settlement != null) stringResource(R.string.times_amount, overview.loan.installments, stringResource(overview.loan.period.label))
+                        else stringResource(R.string.installments_value, state.paidInstallments, overview.loan.installments, stringResource(overview.loan.period.label)),
                     )
                 }
             }
@@ -173,6 +204,7 @@ fun LoanDetailScreen(model: MainViewModel, loanId: Long, onBack: () -> Unit, sho
                     IconButton(onClick = { undoing = payment.id }) { AppIcon(R.drawable.ic_undo, stringResource(R.string.undo_payment)) }
                 }
             }
+            if (settlement != null) return@LazyColumn
             item("schedule-title") { SectionTitle(stringResource(R.string.schedule)) }
             val unpaid = state.schedule.filter { !it.isPaid }
             val visible = if (fullSchedule) state.schedule else unpaid.take(SCHEDULE_PREVIEW)
@@ -189,6 +221,13 @@ fun LoanDetailScreen(model: MainViewModel, loanId: Long, onBack: () -> Unit, sho
 
     if (overview == null) return
     if (paying) PaymentSheet(overview, currency, today, { paying = false }) { cents, date -> model.recordPayment(overview, cents, date) }
+    if (settling) SettleSheet(overview, currency, today, { settling = false }) { quote, date -> model.settle(overview, quote, date) }
+    if (reopening) {
+        ConfirmDialog(
+            stringResource(R.string.undo_settlement), stringResource(R.string.undo_settlement_body),
+            stringResource(R.string.undo_settlement), { reopening = false }, danger = true,
+        ) { model.reopen(loanId) }
+    }
     if (editing) EditCustomerDialog(overview.customer, { editing = false }, model::updateCustomer)
     if (deleting) {
         ConfirmDialog(
@@ -199,7 +238,10 @@ fun LoanDetailScreen(model: MainViewModel, loanId: Long, onBack: () -> Unit, sho
     overview.payments.firstOrNull { it.id == undoing }?.let { payment ->
         ConfirmDialog(
             stringResource(R.string.undo_payment_title),
-            stringResource(R.string.undo_payment_body, Money.format(payment.amountCents, currency), payment.paidOn.pretty()),
+            stringResource(
+                if (overview.loan.settlement == null) R.string.undo_payment_body else R.string.undo_payment_settled_body,
+                Money.format(payment.amountCents, currency), payment.paidOn.pretty(),
+            ),
             stringResource(R.string.undo_payment), { undoing = 0L }, danger = true,
         ) { model.deletePayment(payment.id) }
     }
@@ -266,6 +308,81 @@ private fun PaymentSheet(overview: LoanOverview, currency: String, today: LocalD
     }
     if (picking) DateDialog(date, { picking = false }) { epochDay = it.toEpochDay() }
 }
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun SettleSheet(overview: LoanOverview, currency: String, today: LocalDate, onDismiss: () -> Unit, onSettle: (SettlementQuote, LocalDate) -> Unit) {
+    val loan = overview.loan
+    val paid = overview.state.paidCents
+    var option by rememberSaveable { mutableStateOf(SettlementOption.FULL) }
+    var percent by rememberSaveable { mutableStateOf("50") }
+    var epochDay by rememberSaveable { mutableStateOf(today.toEpochDay()) }
+    var picking by rememberSaveable { mutableStateOf(false) }
+    val date = LocalDate.ofEpochDay(epochDay)
+    val percentBps = Money.parseRateBps(percent)?.takeIf { it <= 10_000 }
+    val quote = if (option == SettlementOption.PERCENT && percentBps == null) null else Interest.quote(loan, paid, option, date, percentBps ?: 0)
+    // Already closed elsewhere: nothing left to settle.
+    LaunchedEffect(overview.state.balanceCents) { if (overview.state.balanceCents <= 0) onDismiss() }
+
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).imePadding().navigationBarsPadding().padding(horizontal = 24.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(stringResource(R.string.settle_now), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.settle_question), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            SettlementOption.entries.forEach { item ->
+                val interest = when (item) {
+                    SettlementOption.FULL -> Interest.full(loan)
+                    SettlementOption.TO_DATE -> Interest.toDate(loan, date)
+                    SettlementOption.PERCENT -> null
+                }
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 56.dp).selectable(selected = item == option, role = Role.RadioButton) { option = item },
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    RadioButton(selected = item == option, onClick = null)
+                    Text(stringResource(item.label), Modifier.weight(1f))
+                    if (interest != null) Text(Money.format(interest, currency), fontWeight = FontWeight.Medium)
+                }
+            }
+            if (option == SettlementOption.PERCENT) {
+                Field(
+                    percent, { percent = it }, stringResource(R.string.percent_of_interest), keyboard = KeyboardType.Decimal, ime = ImeAction.Done, suffix = "%",
+                    error = stringResource(R.string.error_percent).takeIf { percentBps == null },
+                )
+            }
+            OutlinedButton(onClick = { picking = true }, Modifier.fillMaxWidth()) {
+                AppIcon(R.drawable.ic_calendar, null, Modifier.size(18.dp)); Text("  " + stringResource(R.string.settle_date, date.pretty()))
+            }
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
+            Fact(stringResource(R.string.amount_lent), Money.format(loan.principalCents, currency))
+            Fact(stringResource(R.string.interest), quote?.let { Money.format(it.interestCents, currency) } ?: "–")
+            Fact(stringResource(R.string.already_paid), "- " + Money.format(paid, currency))
+            Fact(stringResource(R.string.collect_now), quote?.let { Money.format(it.dueNowCents, currency) } ?: "–", strong = true)
+            if (quote != null && quote.discountCents > 0) Fact(stringResource(R.string.discount), Money.format(quote.discountCents, currency))
+            if (quote != null && quote.overpaidCents > 0) {
+                Text(
+                    stringResource(R.string.overpaid_note, Money.format(quote.overpaidCents, currency)),
+                    style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error,
+                )
+            }
+            Button(
+                onClick = { if (quote != null) { onSettle(quote, date); onDismiss() } },
+                Modifier.fillMaxWidth().height(52.dp), enabled = quote != null,
+            ) { Text(stringResource(R.string.close_loan)) }
+        }
+    }
+    if (picking) DateDialog(date, { picking = false }) { epochDay = it.toEpochDay() }
+}
+
+@get:StringRes
+private val SettlementOption.label: Int
+    get() = when (this) {
+        SettlementOption.FULL -> R.string.settle_full
+        SettlementOption.TO_DATE -> R.string.settle_to_date
+        SettlementOption.PERCENT -> R.string.settle_percent
+    }
 
 @Composable
 private fun EditCustomerDialog(customer: Customer, onDismiss: () -> Unit, onSave: (Customer) -> Unit) {

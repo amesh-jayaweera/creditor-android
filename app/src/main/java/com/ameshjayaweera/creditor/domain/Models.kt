@@ -20,6 +20,8 @@ data class Loan(
     val period: InstallmentPeriod,
     val givenDate: LocalDate,
     val remindersEnabled: Boolean = true,
+    val rateBasis: RateBasis = RateBasis.WHOLE_LOAN,
+    val settlement: Settlement? = null,
 )
 
 data class Payment(

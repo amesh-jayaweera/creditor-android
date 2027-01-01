@@ -20,10 +20,13 @@ object LoanCalculator {
         InstallmentPeriod.MONTHLY -> givenDate.plusMonths(number.toLong())
     }
 
+    /** What the customer pays in all. After a settlement, the agreed interest replaces the original. */
+    fun total(loan: Loan): Long = loan.principalCents + (loan.settlement?.interestCents ?: Interest.full(loan))
+
     /** Payments fill installments oldest first, so part payments and extra payments both just work. */
     fun schedule(loan: Loan, paidCents: Long): List<Installment> {
         require(loan.installments in 1..MAX_INSTALLMENTS)
-        val total = Money.totalWithInterest(loan.principalCents, loan.rateBps)
+        val total = total(loan)
         var previous = 0L
         return (1..loan.installments).map { number ->
             // Splitting the running total means the installments always add up to it exactly.
@@ -37,7 +40,7 @@ object LoanCalculator {
     }
 
     fun state(loan: Loan, payments: List<Payment>, today: LocalDate): LoanState {
-        val total = Money.totalWithInterest(loan.principalCents, loan.rateBps)
+        val total = total(loan)
         val paid = payments.sumOf { it.amountCents }
         val schedule = schedule(loan, paid)
         val next = schedule.firstOrNull { !it.isPaid }

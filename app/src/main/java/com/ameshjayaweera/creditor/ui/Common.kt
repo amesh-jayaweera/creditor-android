@@ -63,8 +63,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ameshjayaweera.creditor.R
 import com.ameshjayaweera.creditor.domain.InstallmentPeriod
+import com.ameshjayaweera.creditor.domain.Loan
 import com.ameshjayaweera.creditor.domain.LoanStatus
 import com.ameshjayaweera.creditor.domain.MessageType
+import com.ameshjayaweera.creditor.domain.Money
+import com.ameshjayaweera.creditor.domain.RateBasis
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
@@ -294,6 +297,29 @@ val InstallmentPeriod.label: Int
         InstallmentPeriod.WEEKLY -> R.string.period_weekly
         InstallmentPeriod.MONTHLY -> R.string.period_monthly
     }
+
+@get:StringRes
+val RateBasis.label: Int
+    get() = when (this) {
+        RateBasis.WHOLE_LOAN -> R.string.basis_whole
+        RateBasis.YEAR -> R.string.basis_year
+        RateBasis.MONTH -> R.string.basis_month
+        RateBasis.WEEK -> R.string.basis_week
+        RateBasis.DAY -> R.string.basis_day
+    }
+
+/** "20% of the whole loan" or "5% per month". */
+@Composable
+fun rateText(loan: Loan): String = stringResource(
+    when (loan.rateBasis) {
+        RateBasis.WHOLE_LOAN -> R.string.rate_whole
+        RateBasis.YEAR -> R.string.rate_year
+        RateBasis.MONTH -> R.string.rate_month
+        RateBasis.WEEK -> R.string.rate_week
+        RateBasis.DAY -> R.string.rate_day
+    },
+    Money.formatRate(loan.rateBps),
+)
 
 @get:StringRes
 val MessageType.label: Int
